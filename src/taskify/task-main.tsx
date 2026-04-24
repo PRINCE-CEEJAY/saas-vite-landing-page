@@ -3,9 +3,7 @@ import TaskForm from "./components/task-form"
 import TaskRow from "./components/task-row"
 
 
-const initialState = {
-    tasks: []
-}
+const initialState = []
 
 // helper function
 const createTask = (text) => {
@@ -28,10 +26,16 @@ const reducer = (state, action) => {
 
 const TaskMain = () => {
     const [state, dispatch] = useReducer(reducer, initialState)
+
+
+    setTimeout(()=>{
+        console.log(state)
+    }, 2000)
     
     return <div>
-       <TaskForm text={'create'} dispatch = {dispatch}/>
-
+       <TaskForm state = {state} text={'create'} dispatch = {dispatch}/>
+       {
+        state && 
          <table className="w-full">
             <thead>
                 <tr>
@@ -48,6 +52,7 @@ const TaskMain = () => {
         ))}
         </tbody>
         </table>
+       }
 
     </div>
 }

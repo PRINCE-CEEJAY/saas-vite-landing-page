@@ -1,18 +1,17 @@
 import { useState } from "react"
 
-const TaskForm = ({text, dispatch}) => {
+const TaskForm = ({text, state, dispatch}) => {
     const [taskInput, setTaskInput] = useState<string>("")
 
     const handleSubmit = (event) => {        
         event.preventDefault()
         
-        if(text == 'create'){
-            dispatch({type: 'create-task', payload: {text: taskInput}})
+        dispatch({type: 'create-task', payload: {text: taskInput.trim()}})
 
-        } else if (text == 'update'){
+        if(text == 'update'){
             dispatch({type: 'update-task', payload: {text: taskInput}})
-            
-        }
+
+        } 
     }
 
  return (
